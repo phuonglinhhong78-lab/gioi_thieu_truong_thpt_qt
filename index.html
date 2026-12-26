@@ -46,7 +46,7 @@
         nav ul {
             list-style: none;
             display: flex;
-            gap: 20px;
+            gap: 18px;
             flex-wrap: wrap;
         }
 
@@ -54,7 +54,7 @@
             color: #fff;
             text-decoration: none;
             font-weight: 500;
-            font-size: 15px;
+            font-size: 14.5px;
         }
 
         nav a:hover {
@@ -303,6 +303,27 @@
             border-radius: 4px;
         }
 
+        /* 6. Thông tin liên hệ */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 15px;
+            margin-top: 12px;
+        }
+
+        .contact-card {
+            background: #f9fbfd;
+            border-top: 3px solid #ffb300;
+            padding: 16px;
+            border-radius: 6px;
+        }
+
+        .contact-card strong {
+            display: block;
+            color: #004080;
+            margin-bottom: 4px;
+        }
+
         /* Chân trang */
         footer {
             background-color: #002b5c;
@@ -333,6 +354,8 @@
                 <li><a href="#co-so-vat-chat">Cơ sở vật chất</a></li>
                 <li><a href="#thanh-tich">Thành tích</a></li>
                 <li><a href="#video-tong-ket">Video tổng kết</a></li>
+                <li><a href="#cac-hoat-dong">Các hoạt động</a></li>
+                <li><a href="#lien-he">Liên hệ</a></li>
             </ul>
         </nav>
     </header>
@@ -359,7 +382,7 @@
                 <li><strong>1975:</strong> Thành lập tại vùng giáp ranh làng Nại Cửu và Cổ Thành (Trường Cấp 3 Triệu Phong).</li>
                 <li><strong>1977 – 1978:</strong> Trường Trung học phổ thông số 1 Triệu Hải.</li>
                 <li><strong>1989 – 2025:</strong> Trường Trung học phổ thông Thị Xã Quảng Trị.</li>
-                <li><strong>Tháng 7/2025:</strong> Trường Trung học phổ thông Quảng Trị (mô hình chính quyền 2 cấp).</li>
+                <li><strong>Tháng 7/2025:</strong> Trường Trung học phổ thông Quảng Trị</li>
             </ul>
         </section>
 
@@ -604,24 +627,58 @@
             </p>
 
             <div class="video-wrapper">
-                <!-- Cách 1: Chèn file video MP4 để chung thư mục với index.html -->
                 <video controls poster="watermarked_img_7490756353830067549.png">
                     <source src="video-tong-ket.mp4" type="video/mp4">
                     Trình duyệt của bạn không hỗ trợ phát video HTML5.
                 </video>
-
-                <!-- Cách 2: Nếu dùng video YouTube, hãy xóa thẻ <video> phía trên và bỏ chú thích đoạn dưới:
-                <iframe 
-                    src="https://www.youtube.com/embed/MA_VIDEO_YOUTUBE" 
-                    title="Video tổng kết Trường THPT Quảng Trị" 
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                    allowfullscreen>
-                </iframe>
-                -->
             </div>
 
             <div class="video-note">
-                <strong>Hướng dẫn chèn video:</strong> Đặt file video tên <code>video-tong-ket.mp4</code> cùng thư mục với file <code>index.html</code> (hoặc đổi sang đường dẫn YouTube theo ghi chú trong code).
+                <strong>Hướng dẫn chèn video:</strong> Đặt file <code>video-tong-ket.mp4</code> cùng thư mục với <code>index.html</code>, hoặc đổi sang <code>&lt;iframe&gt;</code> YouTube nếu dùng video trực tuyến.
+            </div>
+        </section>
+
+        <!-- 5. Các hoạt động -->
+        <section id="cac-hoat-dong">
+            <h3>5. Các hoạt động</h3>
+            <p>
+                Các hoạt động giáo dục, văn nghệ, thể thao và phong trào Đoàn sôi nổi của thầy và trò Trường Trung Học Phổ Thông Quảng Trị.
+            </p>
+
+            <div class="photo-grid">
+                <figure class="photo-slot placeholder">
+                    <img src="anh-hoat-dong-1.jpg" alt="Hoạt động ngoại khóa, phong trào Đoàn">
+                    <figcaption>Chèn ảnh hoạt động 1 (thay <code>anh-hoat-dong-1.jpg</code>)</figcaption>
+                </figure>
+
+                <figure class="photo-slot placeholder">
+                    <img src="anh-hoat-dong-2.jpg" alt="Hoạt động văn nghệ, chào mừng ngày lễ">
+                    <figcaption>Chèn ảnh hoạt động 2 (thay <code>anh-hoat-dong-2.jpg</code>)</figcaption>
+                </figure>
+
+                <figure class="photo-slot placeholder">
+                    <img src="anh-hoat-dong-3.jpg" alt="Hoạt động thể dục thể thao, hội khỏe">
+                    <figcaption>Chèn ảnh hoạt động 3 (thay <code>anh-hoat-dong-3.jpg</code>)</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- 6. Thông tin liên hệ -->
+        <section id="lien-he">
+            <h3>6. Thông tin liên hệ</h3>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <strong>Địa chỉ</strong>
+                    <span>Khu vực giáp ranh Nại Cửu – Cổ Thành, Quảng Trị</span>
+                </div>
+                <div class="contact-card">
+                    <strong>Email</strong>
+                    <span>lienhe@thptquangtri.edu.vn</span>
+                </div>
+                <div class="contact-card">
+                    <strong>Giờ làm việc</strong>
+                    <span>Thứ 2 – Thứ 7 (07:00 – 17:00)</span>
+                </div>
             </div>
         </section>
     </div>
