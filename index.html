@@ -5,248 +5,396 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Trường Trung Học Phổ Thông Quảng Trị</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
     body {
       font-family: Arial, sans-serif;
-      max-width: 900px;
-      margin: 24px auto;
-      padding: 0 16px;
-      line-height: 1.6;
-      color: #222;
+      margin: 0;
+      padding: 28px 16px 48px;
+      line-height: 1.65;
+      color: #1f2937;
+      background:
+        radial-gradient(circle at top, rgba(11, 61, 145, 0.14), transparent 55%),
+        linear-gradient(180deg, #e7eef8 0%, #f5f7fb 45%, #edf2f7 100%);
     }
-    h1, h2, h3 {
+    .page {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    header {
+      background: linear-gradient(135deg, #0b3d91 0%, #1659b8 100%);
+      color: #fff;
+      padding: 28px 32px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 24px rgba(11, 61, 145, 0.16);
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 30px;
+      color: #fff;
+    }
+    header p {
+      margin: 0;
+      opacity: 0.92;
+    }
+    h2, h3 {
       color: #0b3d91;
+      margin-top: 0;
     }
     section {
-      margin-bottom: 28px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid #ddd;
+      background: #ffffff;
+      margin-bottom: 24px;
+      padding: 26px 28px;
+      border-radius: 12px;
+      border: 1px solid #d8e2ef;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
     }
-    img, video {
-      max-width: 100%;
+    .media-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin: 16px 0;
+    }
+    .media-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 18px;
+      margin: 16px 0;
+    }
+    .media-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin: 16px 0;
+    }
+    figure {
+      margin: 0;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+    }
+    img {
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+      border-radius: 8px;
       display: block;
-      margin: 10px 0;
+      background: #e2e8f0;
+    }
+    .media-grid-3 img {
+      height: 320px;
+    }
+    figcaption {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #475569;
+    }
+    .video-box {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0f172a;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 12px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
     table {
       width: 100%;
       border-collapse: collapse;
       margin-top: 10px;
+      margin-bottom: 18px;
     }
     th, td {
-      border: 1px solid #999;
-      padding: 8px;
+      border: 1px solid #cbd5e1;
+      padding: 9px 11px;
       text-align: left;
       vertical-align: top;
     }
     th {
       background: #e9eff8;
+      color: #0b3d91;
+    }
+    .link-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #f1f5f9;
+      border-left: 4px solid #0b3d91;
+      border-radius: 6px;
+    }
+    .link-box a {
+      color: #0b3d91;
+      font-weight: bold;
+    }
+    footer {
+      text-align: center;
+      color: #475569;
+      padding: 12px 0;
+    }
+    @media (max-width: 640px) {
+      header h1 {
+        font-size: 24px;
+      }
+      section {
+        padding: 18px;
+      }
+      img {
+        height: 280px;
+      }
+      .media-grid-2,
+      .media-grid-3 {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="page">
 
-  <header>
-    <h1>Trường Trung Học Phổ Thông Quảng Trị</h1>
-    <p>Truyền thống từ năm 1975</p>
-  </header>
+    <header>
+      <h1>Trường Trung Học Phổ Thông Quảng Trị</h1>
+      <p>Truyền thống từ năm 1975</p>
+    </header>
 
-  <section>
-    <h2>1. Lịch sử</h2>
-    <p>
-      Thành lập năm 1975 tại giáp ranh làng Nại Cửu và Cổ Thành (Trường Cấp 3 Triệu Phong).
-      Đổi tên thành Trường THPT số 1 Triệu Hải (1977 - 1978), Trường THPT Thị Xã Quảng Trị (1989 - 2025),
-      và từ tháng 7/2025 là Trường Trung học phổ thông Quảng Trị.
-    </p>
-    <img src="watermarked_img_805059584166908895.png" alt="Cổng trường">
-  </section>
+    <section>
+      <h2>1. Lịch sử</h2>
+      <p>
+        Thành lập năm 1975 tại giáp ranh làng Nại Cửu và Cổ Thành (Trường Cấp 3 Triệu Phong).
+        Đổi tên thành Trường THPT số 1 Triệu Hải (1977 - 1978), Trường THPT Thị Xã Quảng Trị (1989 - 2025),
+        và từ tháng 7/2025 là Trường Trung học phổ thông Quảng Trị.
+      </p>
+      <div class="media-stack">
+        <figure>
+          <img src="watermarked_img_805059584166908895.png" alt="Cổng trường">
+          <figcaption>Cổng Trường Trung Học Phổ Thông Quảng Trị</figcaption>
+        </figure>
+      </div>
+    </section>
 
-  <section>
-    <h2>2. Cơ sở vật chất</h2>
-    <p>
-      Tổng diện tích 32.731 m², tường rào khép kín, 18 phòng học đạt chuẩn, phòng thí nghiệm Vật Lí,
-      phòng thí nghiệm Hoá - Sinh, phòng vi tính, thư viện trên 10.000 đầu sách, mạng - Internet phủ rộng.
-    </p>
-    <img src="watermarked_img_7490756353830067549.png" alt="Khuôn viên trường">
-    <img src="anh-phong-thi-nghiem.jpg" alt="Chèn ảnh phòng thí nghiệm / thư viện">
-  </section>
+    <section>
+      <h2>2. Cơ sở vật chất</h2>
+      <p>
+        Tổng diện tích 32.731 m², tường rào khép kín, 18 phòng học đạt chuẩn, phòng thí nghiệm Vật Lí,
+        phòng thí nghiệm Hoá - Sinh, phòng vi tính, thư viện trên 10.000 đầu sách, mạng - Internet phủ rộng.
+      </p>
+      <div class="media-grid-2">
+        <figure>
+          <img src="watermarked_img_7490756353830067549.png" alt="Khuôn viên trường">
+          <figcaption>Toàn cảnh khuôn viên trường</figcaption>
+        </figure>
+        <figure>
+          <img src="anh-phong-thi-nghiem.jpg" alt="Chèn ảnh phòng thí nghiệm / thư viện">
+          <figcaption>Chèn ảnh phòng thí nghiệm / thư viện</figcaption>
+        </figure>
+      </div>
+    </section>
 
-  <section>
-    <h2>3. Thành tích</h2>
-    <img src="anh-thanh-tich.jpg" alt="Chèn ảnh thành tích">
+    <section>
+      <h2>3. Thành tích</h2>
+      <div class="media-stack">
+        <figure>
+          <img src="anh-thanh-tich.jpg" alt="Chèn ảnh thành tích">
+          <figcaption>Chèn ảnh thành tích / vinh danh</figcaption>
+        </figure>
+      </div>
 
-    <h3>Cá nhân tiêu biểu</h3>
-    <table>
-      <tr>
-        <th>Học sinh</th>
-        <th>Thành tích</th>
-      </tr>
-      <tr>
-        <td>Văn Viết Đức</td>
-        <td>Quán quân chung kết Đường lên đỉnh Olympia năm thứ 15</td>
-      </tr>
-      <tr>
-        <td>Lê Thanh Tân Nhật</td>
-        <td>Á quân chung kết Đường lên đỉnh Olympia năm thứ 18</td>
-      </tr>
-      <tr>
-        <td>Văn Ngọc Tuấn Kiệt</td>
-        <td>Quý quân chung kết Đường lên đỉnh Olympia năm thứ 20</td>
-      </tr>
-      <tr>
-        <td>Phạm Huy</td>
-        <td>Giải ba Quốc tế Intel ISEF 2017 tại Mỹ ("Cánh tay robot cho người khuyết tật")</td>
-      </tr>
-    </table>
+      <h3>Cá nhân tiêu biểu</h3>
+      <table>
+        <tr>
+          <th>Học sinh</th>
+          <th>Thành tích</th>
+        </tr>
+        <tr>
+          <td>Văn Viết Đức</td>
+          <td>Quán quân chung kết Đường lên đỉnh Olympia năm thứ 15</td>
+        </tr>
+        <tr>
+          <td>Lê Thanh Tân Nhật</td>
+          <td>Á quân chung kết Đường lên đỉnh Olympia năm thứ 18</td>
+        </tr>
+        <tr>
+          <td>Văn Ngọc Tuấn Kiệt</td>
+          <td>Quý quân chung kết Đường lên đỉnh Olympia năm thứ 20</td>
+        </tr>
+        <tr>
+          <td>Phạm Huy</td>
+          <td>Giải ba Quốc tế Intel ISEF 2017 tại Mỹ ("Cánh tay robot cho người khuyết tật")</td>
+        </tr>
+      </table>
 
-    <h3>Đường lên đỉnh Olympia</h3>
-    <table>
-      <tr>
-        <th>Học sinh</th>
-        <th>Mùa giải</th>
-        <th>Tuần</th>
-        <th>Tháng</th>
-        <th>Quý</th>
-        <th>Chung Kết Năm</th>
-      </tr>
-      <tr>
-        <td>Nguyễn Trác Việt</td>
-        <td>Năm thứ 5</td>
-        <td>-</td>
-        <td>-</td>
-        <td>-</td>
-        <td>Giải Ba - 120 điểm</td>
-      </tr>
-      <tr>
-        <td>Nguyễn Hoàng Lâm</td>
-        <td>Năm thứ 6</td>
-        <td>-</td>
-        <td>-</td>
-        <td>-</td>
-        <td>Giải Nhì - 120 điểm</td>
-      </tr>
-      <tr>
-        <td>Thân Quang Minh</td>
-        <td>-</td>
-        <td>-</td>
-        <td>Giải Nhì - 210 điểm</td>
-        <td>Giải Ba - 170 điểm</td>
-        <td>-</td>
-      </tr>
-      <tr>
-        <td>Huỳnh Nhật Minh</td>
-        <td>Năm thứ 12</td>
-        <td>-</td>
-        <td>-</td>
-        <td>-</td>
-        <td>Giải Nhì - 205 điểm</td>
-      </tr>
-      <tr>
-        <td>Văn Viết Đức</td>
-        <td>Năm thứ 15</td>
-        <td>Giải Nhất - 360 điểm</td>
-        <td>Giải Nhất - 210 điểm</td>
-        <td>Giải Nhất - 225 điểm</td>
-        <td>Giải Nhất - 250 điểm</td>
-      </tr>
-      <tr>
-        <td>Hoàng Công Sơn</td>
-        <td>Năm thứ 17</td>
-        <td>-</td>
-        <td>-</td>
-        <td>-</td>
-        <td>Giải Ba - 175 điểm</td>
-      </tr>
-      <tr>
-        <td>Lê Thanh Tân Nhật</td>
-        <td>Năm thứ 18</td>
-        <td>Giải Nhất - 300 điểm</td>
-        <td>Giải Nhất - 250 điểm</td>
-        <td>Giải Nhất - 275 điểm</td>
-        <td>Giải Nhì - 120 điểm</td>
-      </tr>
-      <tr>
-        <td>Văn Ngọc Tuấn Kiệt</td>
-        <td>Năm thứ 20</td>
-        <td>Giải Nhất - 270 điểm</td>
-        <td>Giải Nhất - 310 điểm</td>
-        <td>Giải Nhất - 300 điểm</td>
-        <td>Giải Ba - 85 điểm</td>
-      </tr>
-      <tr>
-        <td>Lê Thanh Quý Hải</td>
-        <td>Năm thứ 21</td>
-        <td>Giải Nhất - 345 điểm</td>
-        <td>-</td>
-        <td>Giải Ba - 50 điểm</td>
-        <td>-</td>
-      </tr>
-      <tr>
-        <td>Trần Vinh Khánh</td>
-        <td>Năm thứ 22</td>
-        <td>Giải Nhì - 235 điểm</td>
-        <td>Giải Nhì - 185 điểm</td>
-        <td>-</td>
-        <td>-</td>
-      </tr>
-      <tr>
-        <td>Nguyễn Quốc Trung</td>
-        <td>Năm thứ 23</td>
-        <td>Giải Nhì - 175 điểm</td>
-        <td>-</td>
-        <td>-</td>
-        <td>-</td>
-      </tr>
-      <tr>
-        <td>Trần Lê Diễm Quỳnh</td>
-        <td>Năm thứ 24</td>
-        <td>Giải Ba - 120 điểm</td>
-        <td>-</td>
-        <td>-</td>
-        <td>-</td>
-      </tr>
-      <tr>
-        <td>Trần Tuấn Kiệt</td>
-        <td>Năm thứ 25</td>
-        <td>Giải Nhì - 200 điểm</td>
-        <td>Giải Ba - 55 điểm</td>
-        <td>-</td>
-        <td>-</td>
-      </tr>
-      <tr>
-        <td>Lê Quốc Hưng</td>
-        <td>Năm thứ 26</td>
-        <td>Giải Nhất - 400 điểm</td>
-        <td>Giải Nhì - 185 điểm</td>
-        <td>-</td>
-        <td>-</td>
-      </tr>
-    </table>
-  </section>
+      <h3>Đường lên đỉnh Olympia</h3>
+      <table>
+        <tr>
+          <th>Học sinh</th>
+          <th>Mùa giải</th>
+          <th>Tuần</th>
+          <th>Tháng</th>
+          <th>Quý</th>
+          <th>Chung Kết Năm</th>
+        </tr>
+        <tr>
+          <td>Nguyễn Trác Việt</td>
+          <td>Năm thứ 5</td>
+          <td>-</td>
+          <td>-</td>
+          <td>-</td>
+          <td>Giải Ba - 120 điểm</td>
+        </tr>
+        <tr>
+          <td>Nguyễn Hoàng Lâm</td>
+          <td>Năm thứ 6</td>
+          <td>-</td>
+          <td>-</td>
+          <td>-</td>
+          <td>Giải Nhì - 120 điểm</td>
+        </tr>
+        <tr>
+          <td>Thân Quang Minh</td>
+          <td>-</td>
+          <td>-</td>
+          <td>Giải Nhì - 210 điểm</td>
+          <td>Giải Ba - 170 điểm</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td>Huỳnh Nhật Minh</td>
+          <td>Năm thứ 12</td>
+          <td>-</td>
+          <td>-</td>
+          <td>-</td>
+          <td>Giải Nhì - 205 điểm</td>
+        </tr>
+        <tr>
+          <td>Văn Viết Đức</td>
+          <td>Năm thứ 15</td>
+          <td>Giải Nhất - 360 điểm</td>
+          <td>Giải Nhất - 210 điểm</td>
+          <td>Giải Nhất - 225 điểm</td>
+          <td>Giải Nhất - 250 điểm</td>
+        </tr>
+        <tr>
+          <td>Hoàng Công Sơn</td>
+          <td>Năm thứ 17</td>
+          <td>-</td>
+          <td>-</td>
+          <td>-</td>
+          <td>Giải Ba - 175 điểm</td>
+        </tr>
+        <tr>
+          <td>Lê Thanh Tân Nhật</td>
+          <td>Năm thứ 18</td>
+          <td>Giải Nhất - 300 điểm</td>
+          <td>Giải Nhất - 250 điểm</td>
+          <td>Giải Nhất - 275 điểm</td>
+          <td>Giải Nhì - 120 điểm</td>
+        </tr>
+        <tr>
+          <td>Văn Ngọc Tuấn Kiệt</td>
+          <td>Năm thứ 20</td>
+          <td>Giải Nhất - 270 điểm</td>
+          <td>Giải Nhất - 310 điểm</td>
+          <td>Giải Nhất - 300 điểm</td>
+          <td>Giải Ba - 85 điểm</td>
+        </tr>
+        <tr>
+          <td>Lê Thanh Quý Hải</td>
+          <td>Năm thứ 21</td>
+          <td>Giải Nhất - 345 điểm</td>
+          <td>-</td>
+          <td>Giải Ba - 50 điểm</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td>Trần Vinh Khánh</td>
+          <td>Năm thứ 22</td>
+          <td>Giải Nhì - 235 điểm</td>
+          <td>Giải Nhì - 185 điểm</td>
+          <td>-</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td>Nguyễn Quốc Trung</td>
+          <td>Năm thứ 23</td>
+          <td>Giải Nhì - 175 điểm</td>
+          <td>-</td>
+          <td>-</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td>Trần Lê Diễm Quỳnh</td>
+          <td>Năm thứ 24</td>
+          <td>Giải Ba - 120 điểm</td>
+          <td>-</td>
+          <td>-</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td>Trần Tuấn Kiệt</td>
+          <td>Năm thứ 25</td>
+          <td>Giải Nhì - 200 điểm</td>
+          <td>Giải Ba - 55 điểm</td>
+          <td>-</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td>Lê Quốc Hưng</td>
+          <td>Năm thứ 26</td>
+          <td>Giải Nhất - 400 điểm</td>
+          <td>Giải Nhì - 185 điểm</td>
+          <td>-</td>
+          <td>-</td>
+        </tr>
+      </table>
+    </section>
 
-  <section>
-    <h2>4. Video tổng kết</h2>
-    <video controls src="video-tong-ket.mp4"></video>
-  </section>
+    <section>
+      <h2>4. Video tổng kết</h2>
+      <div class="video-box">
+        <video controls poster="watermarked_img_7490756353830067549.png" src="video-tong-ket.mp4"></video>
+      </div>
+    </section>
 
-  <section>
-    <h2>5. Các hoạt động</h2>
-    <img src="anh-hoat-dong-1.jpg" alt="Chèn ảnh hoạt động 1">
-    <img src="anh-hoat-dong-2.jpg" alt="Chèn ảnh hoạt động 2">
-    <img src="anh-hoat-dong-3.jpg" alt="Chèn ảnh hoạt động 3">
-  </section>
+    <section>
+      <h2>5. Các hoạt động</h2>
+      <div class="media-grid-3">
+        <figure>
+          <img src="anh-hoat-dong-1.jpg" alt="Chèn ảnh hoạt động 1">
+          <figcaption>Hoạt động 1</figcaption>
+        </figure>
+        <figure>
+          <img src="anh-hoat-dong-2.jpg" alt="Chèn ảnh hoạt động 2">
+          <figcaption>Hoạt động 2</figcaption>
+        </figure>
+        <figure>
+          <img src="anh-hoat-dong-3.jpg" alt="Chèn ảnh hoạt động 3">
+          <figcaption>Hoạt động 3</figcaption>
+        </figure>
+      </div>
+    </section>
 
-  <section>
-    <h2>6. Liên hệ</h2>
-    <p>Địa chỉ: 146 Hai Bà Trưng, phường Quảng Trị, Quang Tri, Vietnam</p>
-    <p>
-      <a href="DAN-LINK-CUA-BAN-VAO-DAY" target="_blank" rel="noopener noreferrer">
-        Trang thông tin Trường Trung Học Phổ Thông Quảng Trị
-      </a>
-    </p>
-  </section>
+    <section>
+      <h2>6. Liên hệ</h2>
+      <p>Địa chỉ: 146 Hai Bà Trưng, phường Quảng Trị, Quang Tri, Vietnam</p>
+      <div class="link-box">
+        Đường dẫn trang trường:
+        <a href="https://www.facebook.com/share/1EKkBUeLfm/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+          Mở trang Trường Trung Học Phổ Thông Quảng Trị
+        </a>
+      </div>
+    </section>
 
-  <footer>
-    <p>© 2026 Trường Trung Học Phổ Thông Quảng Trị</p>
-  </footer>
+    <footer>
+      <p>© 2026 Trường Trung Học Phổ Thông Quảng Trị</p>
+    </footer>
 
+  </div>
 </body>
 </html>
