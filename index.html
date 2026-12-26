@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Giới thiệu Trường THPT Quảng Trị</title>
+    <title>Giới thiệu Trường Trung Học Phổ Thông Quảng Trị</title>
     <style>
         * {
             margin: 0;
@@ -12,12 +12,17 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             line-height: 1.65;
             color: #2c353d;
             background-color: #f4f7f6;
         }
 
+        /* Thanh điều hướng */
         header {
             background-color: #004080;
             color: #fff;
@@ -29,11 +34,13 @@
             top: 0;
             z-index: 1000;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 12px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
         }
 
         header h1 {
-            font-size: 21px;
+            font-size: 20px;
+            letter-spacing: 0.3px;
         }
 
         nav ul {
@@ -47,29 +54,35 @@
             color: #fff;
             text-decoration: none;
             font-weight: 500;
+            font-size: 15px;
         }
 
         nav a:hover {
+            color: #ffb300;
             text-decoration: underline;
         }
 
+        /* Ảnh bìa (Hero Banner) */
         .hero {
-            background: linear-gradient(rgba(0, 64, 128, 0.75), rgba(0, 64, 128, 0.75)),
-                        url('anh-banner-truong.jpg') center/cover;
+            background: linear-gradient(rgba(0, 48, 96, 0.68), rgba(0, 48, 96, 0.72)),
+                        url('watermarked_img_7490756353830067549.png') center/cover no-repeat;
             color: #fff;
             text-align: center;
-            padding: 85px 20px;
+            padding: 95px 20px;
         }
 
         .hero h2 {
-            font-size: 34px;
-            margin-bottom: 10px;
+            font-size: 36px;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
         }
 
         .hero p {
             font-size: 18px;
+            opacity: 0.95;
         }
 
+        /* Khung nội dung chính */
         .container {
             max-width: 1050px;
             margin: 36px auto;
@@ -82,6 +95,7 @@
             margin-bottom: 28px;
             border-radius: 8px;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            scroll-margin-top: 75px;
         }
 
         section h3 {
@@ -99,23 +113,30 @@
             margin: 22px 0 10px;
         }
 
-        /* Khung chừa chỗ chèn ảnh */
+        /* Khung ảnh */
         .photo-slot {
             margin: 18px 0;
-            border: 2px dashed #9fb3c8;
+            border: 1px solid #d9e2ec;
             border-radius: 8px;
             background: #f8fafc;
-            padding: 12px;
+            padding: 10px;
             text-align: center;
+        }
+
+        .photo-slot.placeholder {
+            border: 2px dashed #9fb3c8;
         }
 
         .photo-slot img {
             display: block;
             width: 100%;
-            max-height: 420px;
+            max-height: 440px;
             object-fit: cover;
             border-radius: 6px;
             background: #e6ecf2;
+        }
+
+        .photo-slot.placeholder img {
             min-height: 220px;
         }
 
@@ -123,11 +144,12 @@
             margin-top: 8px;
             font-size: 14px;
             color: #52606d;
+            font-style: italic;
         }
 
         .photo-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 16px;
             margin: 18px 0;
         }
@@ -178,7 +200,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
             gap: 15px;
-            margin-top: 12px;
+            margin-top: 14px;
         }
 
         .facility-item {
@@ -193,20 +215,12 @@
             margin-bottom: 6px;
         }
 
-        /* 3. Thành tích */
-        ul.ach-list {
-            padding-left: 20px;
-            margin-bottom: 12px;
-        }
-
-        ul.ach-list li {
-            margin-bottom: 7px;
-        }
-
+        /* 3. Bảng thành tích */
         .table-wrap {
             width: 100%;
             overflow-x: auto;
-            margin-top: 12px;
+            margin-top: 10px;
+            margin-bottom: 20px;
             border: 1px solid #d9e2ec;
             border-radius: 6px;
         }
@@ -214,7 +228,7 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 760px;
+            min-width: 700px;
             font-size: 14.5px;
         }
 
@@ -247,30 +261,84 @@
             white-space: nowrap;
         }
 
+        .col-stt {
+            width: 60px;
+            text-align: center;
+            font-weight: 600;
+            color: #004080;
+        }
+
+        .col-time {
+            width: 210px;
+        }
+
+        /* 4. Video tổng kết */
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: #0f172a;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 14px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        }
+
+        .video-wrapper video,
+        .video-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+            object-fit: cover;
+        }
+
+        .video-note {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #52606d;
+            background: #f8fafc;
+            border-left: 3px solid #004080;
+            padding: 10px 14px;
+            border-radius: 4px;
+        }
+
+        /* Chân trang */
         footer {
             background-color: #002b5c;
             color: #fff;
             text-align: center;
             padding: 20px;
             margin-top: 40px;
+            font-size: 15px;
+        }
+
+        @media (max-width: 640px) {
+            .hero h2 {
+                font-size: 26px;
+            }
+            section {
+                padding: 20px 16px;
+            }
         }
     </style>
 </head>
 <body>
 
     <header>
-        <h1>Trường THPT Quảng Trị</h1>
+        <h1>Trường Trung Học Phổ Thông Quảng Trị</h1>
         <nav>
             <ul>
                 <li><a href="#lich-su">Lịch sử</a></li>
                 <li><a href="#co-so-vat-chat">Cơ sở vật chất</a></li>
                 <li><a href="#thanh-tich">Thành tích</a></li>
+                <li><a href="#video-tong-ket">Video tổng kết</a></li>
             </ul>
         </nav>
     </header>
 
     <div class="hero">
-        <h2>Trường Trung học phổ thông Quảng Trị</h2>
+        <h2>Trường Trung Học Phổ Thông Quảng Trị</h2>
         <p>Truyền thống từ năm 1975 – Vững bước đổi mới</p>
     </div>
 
@@ -283,8 +351,8 @@
             </p>
 
             <figure class="photo-slot">
-                <img src="anh-lich-su.jpg" alt="Ảnh tư liệu hoặc cổng trường THPT Quảng Trị">
-                <figcaption>Chèn ảnh lịch sử / cổng trường (thay <code>anh-lich-su.jpg</code>)</figcaption>
+                <img src="watermarked_img_805059584166908895.png" alt="Cổng Trường Trung Học Phổ Thông Quảng Trị">
+                <figcaption>Cổng Trường Trung Học Phổ Thông Quảng Trị</figcaption>
             </figure>
 
             <ul class="timeline">
@@ -319,12 +387,12 @@
 
             <div class="photo-grid">
                 <figure class="photo-slot">
-                    <img src="anh-khuon-vien.jpg" alt="Khuôn viên và dãy phòng học">
-                    <figcaption>Ảnh khuôn viên / lớp học (<code>anh-khuon-vien.jpg</code>)</figcaption>
+                    <img src="watermarked_img_7490756353830067549.png" alt="Toàn cảnh khuôn viên Trường THPT Quảng Trị">
+                    <figcaption>Toàn cảnh khuôn viên Trường Trung Học Phổ Thông Quảng Trị</figcaption>
                 </figure>
-                <figure class="photo-slot">
+                <figure class="photo-slot placeholder">
                     <img src="anh-phong-thi-nghiem.jpg" alt="Phòng thí nghiệm và thư viện">
-                    <figcaption>Ảnh phòng thí nghiệm / thư viện (<code>anh-phong-thi-nghiem.jpg</code>)</figcaption>
+                    <figcaption>Chèn ảnh phòng thí nghiệm / thư viện (thay <code>anh-phong-thi-nghiem.jpg</code>)</figcaption>
                 </figure>
             </div>
 
@@ -352,14 +420,215 @@
         <section id="thanh-tich">
             <h3>3. Thành tích</h3>
 
-            <figure class="photo-slot">
-                <img src="anh-thanh-tich.jpg" alt="Ảnh vinh danh, bằng khen hoặc học sinh tiêu biểu">
+            <figure class="photo-slot placeholder">
+                <img src="anh-thanh-tich.jpg" alt="Ảnh vinh danh học sinh tiêu biểu">
                 <figcaption>Chèn ảnh thành tích / vinh danh (thay <code>anh-thanh-tich.jpg</code>)</figcaption>
             </figure>
 
-            <h4 class="sub-title">Tập thể</h4>
-            <ul class="ach-list">
-                <li>Huân chương Lao động hạng Nhất (năm 2010)</li>
-                <li>Huân chương Lao động hạng Nhì (năm 2005)</li>
-                <li>Huân chương Lao động hạng Ba (năm 1999)</li>
-                <li>Top 100 trường chất lượng cao trên toàn quốc (2006 đến
+            <h4 class="sub-title">Cá nhân tiêu biểu</h4>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="col-stt">STT</th>
+                            <th>Học sinh</th>
+                            <th>Thành tích</th>
+                            <th class="col-time">Năm / Cuộc thi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="col-stt">1</td>
+                            <td class="student-name">Văn Viết Đức</td>
+                            <td>Quán quân chung kết Đường lên đỉnh Olympia</td>
+                            <td>Năm thứ 15</td>
+                        </tr>
+                        <tr>
+                            <td class="col-stt">2</td>
+                            <td class="student-name">Lê Thanh Tân Nhật</td>
+                            <td>Á quân chung kết Đường lên đỉnh Olympia</td>
+                            <td>Năm thứ 18</td>
+                        </tr>
+                        <tr>
+                            <td class="col-stt">3</td>
+                            <td class="student-name">Văn Ngọc Tuấn Kiệt</td>
+                            <td>Quý quân chung kết Đường lên đỉnh Olympia</td>
+                            <td>Năm thứ 20</td>
+                        </tr>
+                        <tr>
+                            <td class="col-stt">4</td>
+                            <td class="student-name">Phạm Huy</td>
+                            <td>Giải ba Quốc tế với đề tài <em>"Cánh tay robot cho người khuyết tật"</em></td>
+                            <td>Intel ISEF 2017 (tại Mỹ)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h4 class="sub-title">Bảng thành tích Đường lên đỉnh Olympia</h4>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Học sinh</th>
+                            <th>Mùa giải</th>
+                            <th>Tuần</th>
+                            <th>Tháng</th>
+                            <th>Quý</th>
+                            <th>Chung Kết Năm</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="student-name">Nguyễn Trác Việt</td>
+                            <td>Năm thứ 5</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>Giải Ba - 120 điểm</td>
+                        </tr>
+                        <tr>
+                            <td class="student-name">Nguyễn Hoàng Lâm</td>
+                            <td>Năm thứ 6</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>Giải Nhì - 120 điểm</td>
+                        </tr>
+                        <tr>
+                            <td class="student-name">Thân Quang Minh</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>Giải Nhì - 210 điểm</td>
+                            <td>Giải Ba - 170 điểm</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td class="student-name">Huỳnh Nhật Minh</td>
+                            <td>Năm thứ 12</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>Giải Nhì - 205 điểm</td>
+                        </tr>
+                        <tr>
+                            <td class="student-name">Văn Viết Đức</td>
+                            <td>Năm thứ 15</td>
+                            <td>Giải Nhất - 360 điểm</td>
+                            <td>Giải Nhất - 210 điểm</td>
+                            <td>Giải Nhất - 225 điểm</td>
+                            <td>Giải Nhất - 250 điểm</td>
+                        </tr>
+                        <tr>
+                            <td class="student-name">Hoàng Công Sơn</td>
+                            <td>Năm thứ 17</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>Giải Ba - 175 điểm</td>
+                        </tr>
+                        <tr>
+                            <td class="student-name">Lê Thanh Tân Nhật</td>
+                            <td>Năm thứ 18</td>
+                            <td>Giải Nhất - 300 điểm</td>
+                            <td>Giải Nhất - 250 điểm</td>
+                            <td>Giải Nhất - 275 điểm</td>
+                            <td>Giải Nhì - 120 điểm</td>
+                        </tr>
+                        <tr>
+                            <td class="student-name">Văn Ngọc Tuấn Kiệt</td>
+                            <td>Năm thứ 20</td>
+                            <td>Giải Nhất - 270 điểm</td>
+                            <td>Giải Nhất - 310 điểm</td>
+                            <td>Giải Nhất - 300 điểm</td>
+                            <td>Giải Ba - 85 điểm</td>
+                        </tr>
+                        <tr>
+                            <td class="student-name">Lê Thanh Quý Hải</td>
+                            <td>Năm thứ 21</td>
+                            <td>Giải Nhất - 345 điểm</td>
+                            <td>—</td>
+                            <td>Giải Ba - 50 điểm</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td class="student-name">Trần Vinh Khánh</td>
+                            <td>Năm thứ 22</td>
+                            <td>Giải Nhì - 235 điểm</td>
+                            <td>Giải Nhì - 185 điểm</td>
+                            <td>—</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td class="student-name">Nguyễn Quốc Trung</td>
+                            <td>Năm thứ 23</td>
+                            <td>Giải Nhì - 175 điểm</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td class="student-name">Trần Lê Diễm Quỳnh</td>
+                            <td>Năm thứ 24</td>
+                            <td>Giải Ba - 120 điểm</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td class="student-name">Trần Tuấn Kiệt</td>
+                            <td>Năm thứ 25</td>
+                            <td>Giải Nhì - 200 điểm</td>
+                            <td>Giải Ba - 55 điểm</td>
+                            <td>—</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td class="student-name">Lê Quốc Hưng</td>
+                            <td>Năm thứ 26</td>
+                            <td>Giải Nhất - 400 điểm</td>
+                            <td>Giải Nhì - 185 điểm</td>
+                            <td>—</td>
+                            <td>—</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 4. Video tổng kết -->
+        <section id="video-tong-ket">
+            <h3>4. Video tổng kết</h3>
+            <p>
+                Video tổng kết hành trình xây dựng, phát triển và các hoạt động nổi bật của Trường Trung Học Phổ Thông Quảng Trị.
+            </p>
+
+            <div class="video-wrapper">
+                <!-- Cách 1: Chèn file video MP4 để chung thư mục với index.html -->
+                <video controls poster="watermarked_img_7490756353830067549.png">
+                    <source src="video-tong-ket.mp4" type="video/mp4">
+                    Trình duyệt của bạn không hỗ trợ phát video HTML5.
+                </video>
+
+                <!-- Cách 2: Nếu dùng video YouTube, hãy xóa thẻ <video> phía trên và bỏ chú thích đoạn dưới:
+                <iframe 
+                    src="https://www.youtube.com/embed/MA_VIDEO_YOUTUBE" 
+                    title="Video tổng kết Trường THPT Quảng Trị" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+                -->
+            </div>
+
+            <div class="video-note">
+                <strong>Hướng dẫn chèn video:</strong> Đặt file video tên <code>video-tong-ket.mp4</code> cùng thư mục với file <code>index.html</code> (hoặc đổi sang đường dẫn YouTube theo ghi chú trong code).
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Trường Trung Học Phổ Thông Quảng Trị.</p>
+    </footer>
+
+</body>
+</html>
