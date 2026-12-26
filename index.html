@@ -38,7 +38,7 @@
     header {
       background: linear-gradient(135deg, var(--blue), var(--blue-light));
       color: var(--white);
-      padding: 36px 20px 24px;
+      padding: 36px 20px 30px;
       border-bottom: 6px solid var(--red);
     }
 
@@ -54,7 +54,6 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 20px;
-      margin-bottom: 24px;
       text-align: center;
     }
 
@@ -106,29 +105,31 @@
       font-size: 1.02rem;
     }
 
-    /* Thanh điều hướng */
-    nav {
+    /* Khung liên kết trang chính thức của trường */
+    .school-link-wrap {
+      margin-top: 20px;
       display: flex;
-      flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
     }
 
-    nav a {
+    .school-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       color: var(--white);
       text-decoration: none;
-      padding: 8px 16px;
-      border-radius: 8px;
-      background-color: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 10px 20px;
+      border-radius: 999px;
+      background-color: var(--red);
+      border: 2px solid var(--white);
       font-size: 0.95rem;
-      transition: background-color 0.2s ease, transform 0.15s ease;
+      font-weight: 600;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
     }
 
-    nav a:hover {
-      background-color: var(--red);
-      border-color: var(--red);
-      font-weight: 600;
+    .school-link:hover {
+      background-color: var(--white);
+      color: var(--blue);
       transform: translateY(-1px);
     }
 
@@ -301,12 +302,12 @@
         </div>
       </div>
 
-      <nav aria-label="Điều hướng nội dung">
-        <a href="#lich-su">Lịch sử trường</a>
-        <a href="#olympia">Gương mặt Olympia</a>
-        <a href="#hoat-dong">Hoạt động tiêu biểu</a>
-        <a href="#thu-vien">Hình ảnh &amp; Video</a>
-      </nav>
+      <!-- LIÊN KẾT TRANG TRƯỜNG: Thay "#" bằng đường dẫn website/fanpage chính thức của trường -->
+      <div class="school-link-wrap">
+        <a class="school-link" href="#" target="_blank" rel="noopener noreferrer">
+          Website / Fanpage Trường THPT Quảng Trị
+        </a>
+      </div>
     </div>
   </header>
 
