@@ -1,691 +1,427 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Giới thiệu Trường Trung Học Phổ Thông Quảng Trị</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giới thiệu Trường THPT Quảng Trị</title>
+  <style>
+    /* Khai báo bảng màu 3 màu: Xanh dương - Đỏ - Trắng */
+    :root {
+      --blue: #0d47a1;        /* Xanh dương chủ đạo */
+      --blue-light: #1976d2;  /* Xanh dương sáng */
+      --red: #c62828;         /* Đỏ điểm nhấn */
+      --white: #ffffff;       /* Trắng nền thẻ & chữ sáng */
+      --bg: #f4f7fb;          /* Nền tổng thể trắng ánh xanh nhẹ */
+      --text: #1f2937;        /* Màu chữ chính */
+      --muted: #52606d;       /* Màu chữ phụ */
+      --border: #d9e2ec;      /* Màu viền nhẹ */
+    }
 
-        html {
-            scroll-behavior: smooth;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        body {
-            line-height: 1.65;
-            color: #2c353d;
-            background-color: #f4f7f6;
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        /* Thanh điều hướng */
-        header {
-            background-color: #004080;
-            color: #fff;
-            padding: 15px 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            flex-wrap: wrap;
-            gap: 12px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-        }
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
 
-        header h1 {
-            font-size: 20px;
-            letter-spacing: 0.3px;
-        }
+    /* Header & Logo */
+    header {
+      background: linear-gradient(135deg, var(--blue), var(--blue-light));
+      color: var(--white);
+      padding: 36px 20px 24px;
+      border-bottom: 6px solid var(--red);
+    }
 
-        nav ul {
-            list-style: none;
-            display: flex;
-            gap: 18px;
-            flex-wrap: wrap;
-        }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
 
-        nav a {
-            color: #fff;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 14.5px;
-        }
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
 
-        nav a:hover {
-            color: #ffb300;
-            text-decoration: underline;
-        }
+    /* Khung chờ chèn Logo trường */
+    .logo-box {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background-color: var(--white);
+      border: 4px solid var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+    }
 
-        /* Ảnh bìa (Hero Banner) */
-        .hero {
-            background: linear-gradient(rgba(0, 48, 96, 0.68), rgba(0, 48, 96, 0.72)),
-                        url('watermarked_img_7490756353830067549.png') center/cover no-repeat;
-            color: #fff;
-            text-align: center;
-            padding: 95px 20px;
-        }
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      font-size: 0.72rem;
+      color: var(--blue);
+      text-align: center;
+      font-weight: 700;
+      padding: 6px;
+    }
 
-        .hero h2 {
-            font-size: 36px;
-            margin-bottom: 12px;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-        }
+    .hero-text .badge {
+      display: inline-block;
+      background-color: var(--red);
+      color: var(--white);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      letter-spacing: 0.3px;
+    }
 
-        .hero p {
-            font-size: 18px;
-            opacity: 0.95;
-        }
+    .hero-text h1 {
+      font-size: 2.2rem;
+      margin-bottom: 6px;
+    }
 
-        /* Khung nội dung chính */
-        .container {
-            max-width: 1050px;
-            margin: 36px auto;
-            padding: 0 20px;
-        }
+    .hero-text p {
+      color: #e3f2fd;
+      font-size: 1.02rem;
+    }
 
-        section {
-            background: #fff;
-            padding: 28px;
-            margin-bottom: 28px;
-            border-radius: 8px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-            scroll-margin-top: 75px;
-        }
+    /* Thanh điều hướng */
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
 
-        section h3 {
-            color: #004080;
-            font-size: 24px;
-            margin-bottom: 16px;
-            border-bottom: 2px solid #ffb300;
-            display: inline-block;
-            padding-bottom: 4px;
-        }
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 0.95rem;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
 
-        h4.sub-title {
-            color: #004080;
-            font-size: 18px;
-            margin: 22px 0 10px;
-        }
+    nav a:hover {
+      background-color: var(--red);
+      border-color: var(--red);
+      font-weight: 600;
+      transform: translateY(-1px);
+    }
 
-        /* Khung ảnh */
-        .photo-slot {
-            margin: 18px 0;
-            border: 1px solid #d9e2ec;
-            border-radius: 8px;
-            background: #f8fafc;
-            padding: 10px;
-            text-align: center;
-        }
+    /* Các section nội dung */
+    main {
+      padding: 32px 0 48px;
+    }
 
-        .photo-slot.placeholder {
-            border: 2px dashed #9fb3c8;
-        }
+    section {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 14px rgba(13, 71, 161, 0.06);
+    }
 
-        .photo-slot img {
-            display: block;
-            width: 100%;
-            max-height: 440px;
-            object-fit: cover;
-            border-radius: 6px;
-            background: #e6ecf2;
-        }
+    section h2 {
+      color: var(--blue);
+      font-size: 1.45rem;
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid var(--border);
+      position: relative;
+    }
 
-        .photo-slot.placeholder img {
-            min-height: 220px;
-        }
+    section h2::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 78px;
+      height: 3px;
+      background-color: var(--red);
+    }
 
-        .photo-slot figcaption {
-            margin-top: 8px;
-            font-size: 14px;
-            color: #52606d;
-            font-style: italic;
-        }
+    /* Lịch sử & Olympia */
+    .history-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
 
-        .photo-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 16px;
-            margin: 18px 0;
-        }
+    .milestone {
+      background: #f8fbff;
+      border-left: 4px solid var(--red);
+      padding: 14px 16px;
+      border-radius: 0 8px 8px 0;
+    }
 
-        .photo-grid .photo-slot {
-            margin: 0;
-        }
+    .milestone--blue {
+      border-left-color: var(--blue);
+    }
 
-        /* 1. Lịch sử */
-        .timeline {
-            list-style: none;
-            margin-top: 16px;
-            border-left: 3px solid #004080;
-            padding-left: 20px;
-        }
+    .milestone strong {
+      color: var(--blue);
+      display: block;
+      margin-bottom: 4px;
+    }
 
-        .timeline li {
-            margin-bottom: 12px;
-        }
+    /* Hoạt động tiêu biểu */
+    .activities-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
 
-        .timeline strong {
-            color: #004080;
-        }
+    .activity-card {
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--red);
+      border-radius: 10px;
+      padding: 16px;
+      background: var(--white);
+    }
 
-        /* 2. Cơ sở vật chất */
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 15px;
-            margin: 20px 0;
-        }
+    .activity-card h3 {
+      color: var(--blue);
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+    }
 
-        .stat-box {
-            background: #eef4fa;
-            border-top: 3px solid #004080;
-            padding: 15px;
-            border-radius: 6px;
-            text-align: center;
-        }
+    .activity-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
 
-        .stat-box strong {
-            display: block;
-            font-size: 22px;
-            color: #004080;
-        }
+    /* Khung chờ chèn ảnh & video */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
 
-        .facility-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 15px;
-            margin-top: 14px;
-        }
+    .media-slot {
+      border: 2px dashed var(--blue-light);
+      background-color: #f8fbff;
+      border-radius: 10px;
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
 
-        .facility-item {
-            background: #f9fbfd;
-            border-left: 4px solid #ffb300;
-            padding: 15px;
-            border-radius: 4px;
-        }
+    .media-slot img,
+    .media-slot video {
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 8px;
+      display: block;
+    }
 
-        .facility-item h4 {
-            color: #004080;
-            margin-bottom: 6px;
-        }
+    .media-slot .slot-label {
+      color: var(--red);
+      font-weight: 600;
+      margin-top: 8px;
+      font-size: 0.88rem;
+    }
 
-        /* 3. Bảng thành tích */
-        .table-wrap {
-            width: 100%;
-            overflow-x: auto;
-            margin-top: 10px;
-            margin-bottom: 20px;
-            border: 1px solid #d9e2ec;
-            border-radius: 6px;
-        }
+    /* Footer */
+    footer {
+      background-color: var(--blue);
+      color: var(--white);
+      text-align: center;
+      padding: 24px 16px;
+      border-top: 5px solid var(--red);
+      font-size: 0.95rem;
+    }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 700px;
-            font-size: 14.5px;
-        }
+    footer .authors {
+      margin-top: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--white);
+    }
 
-        thead th {
-            background-color: #004080;
-            color: #fff;
-            text-align: left;
-            padding: 12px 14px;
-            font-weight: 600;
-            white-space: nowrap;
-        }
+    footer .authors span {
+      color: #ffebee;
+    }
 
-        tbody td {
-            padding: 11px 14px;
-            border-bottom: 1px solid #e6ecf2;
-            vertical-align: top;
-        }
-
-        tbody tr:nth-child(even) {
-            background-color: #f7faff;
-        }
-
-        tbody tr:hover {
-            background-color: #eef4fa;
-        }
-
-        .student-name {
-            font-weight: 600;
-            color: #004080;
-            white-space: nowrap;
-        }
-
-        .col-stt {
-            width: 60px;
-            text-align: center;
-            font-weight: 600;
-            color: #004080;
-        }
-
-        .col-time {
-            width: 210px;
-        }
-
-        /* 4. Video tổng kết */
-        .video-wrapper {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            background-color: #0f172a;
-            border-radius: 8px;
-            overflow: hidden;
-            margin-top: 14px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-        }
-
-        .video-wrapper video,
-        .video-wrapper iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-            display: block;
-            object-fit: cover;
-        }
-
-        .video-note {
-            margin-top: 10px;
-            font-size: 14px;
-            color: #52606d;
-            background: #f8fafc;
-            border-left: 3px solid #004080;
-            padding: 10px 14px;
-            border-radius: 4px;
-        }
-
-        /* 6. Thông tin liên hệ */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 15px;
-            margin-top: 12px;
-        }
-
-        .contact-card {
-            background: #f9fbfd;
-            border-top: 3px solid #ffb300;
-            padding: 16px;
-            border-radius: 6px;
-        }
-
-        .contact-card strong {
-            display: block;
-            color: #004080;
-            margin-bottom: 4px;
-        }
-
-        /* Chân trang */
-        footer {
-            background-color: #002b5c;
-            color: #fff;
-            text-align: center;
-            padding: 20px;
-            margin-top: 40px;
-            font-size: 15px;
-        }
-
-        @media (max-width: 640px) {
-            .hero h2 {
-                font-size: 26px;
-            }
-            section {
-                padding: 20px 16px;
-            }
-        }
-    </style>
+    @media (max-width: 600px) {
+      .hero-text h1 {
+        font-size: 1.65rem;
+      }
+      section {
+        padding: 20px;
+      }
+    }
+  </style>
 </head>
 <body>
-
-    <header>
-        <h1>Trường Trung Học Phổ Thông Quảng Trị</h1>
-        <nav>
-            <ul>
-                <li><a href="#lich-su">Lịch sử</a></li>
-                <li><a href="#co-so-vat-chat">Cơ sở vật chất</a></li>
-                <li><a href="#thanh-tich">Thành tích</a></li>
-                <li><a href="#video-tong-ket">Video tổng kết</a></li>
-                <li><a href="#cac-hoat-dong">Các hoạt động</a></li>
-                <li><a href="#lien-he">Liên hệ</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <div class="hero">
-        <h2>Trường Trung Học Phổ Thông Quảng Trị</h2>
-        <p>Truyền thống từ năm 1975 – Vững bước đổi mới</p>
-    </div>
-
+  <header>
     <div class="container">
-        <!-- 1. Lịch sử -->
-        <section id="lich-su">
-            <h3>1. Lịch sử</h3>
-            <p>
-                Trường được thành lập từ năm 1975 ở nơi giáp ranh giữa làng Nại Cửu và Cổ Thành, với tên gọi đầu tiên là <strong>Trường Cấp 3 Triệu Phong</strong>. Trường sau đó đã được đổi tên thành <strong>Trường Trung học phổ thông số 1 Triệu Hải</strong> (1977 - 1978), <strong>Trường Trung học phổ thông Thị Xã Quảng Trị</strong> (từ 1989 - 2025). Tháng 7 năm 2025, Trường đổi tên thành <strong>Trường Trung học phổ thông Quảng Trị</strong> áp dụng theo mô hình chính quyền 2 cấp.
-            </p>
+      <div class="hero">
+        <!-- LOGO TRƯỜNG: Thay "logo-thpt-quang-tri.png" bằng đường dẫn ảnh logo của bạn -->
+        <div class="logo-box">
+          <img src="logo-thpt-quang-tri.png" alt="LOGO THPT QUẢNG TRỊ" />
+        </div>
+        <div class="hero-text">
+          <span class="badge">Cổng thông tin giới thiệu nhà trường</span>
+          <h1>Trường THPT Quảng Trị</h1>
+          <p>Truyền thống hiếu học – Đổi mới sáng tạo – Vươn tầm hội nhập</p>
+        </div>
+      </div>
 
-            <figure class="photo-slot">
-                <img src="watermarked_img_805059584166908895.png" alt="Cổng Trường Trung Học Phổ Thông Quảng Trị">
-                <figcaption>Cổng Trường Trung Học Phổ Thông Quảng Trị</figcaption>
-            </figure>
-
-            <ul class="timeline">
-                <li><strong>1975:</strong> Thành lập tại vùng giáp ranh làng Nại Cửu và Cổ Thành (Trường Cấp 3 Triệu Phong).</li>
-                <li><strong>1977 – 1978:</strong> Trường Trung học phổ thông số 1 Triệu Hải.</li>
-                <li><strong>1989 – 2025:</strong> Trường Trung học phổ thông Thị Xã Quảng Trị.</li>
-                <li><strong>Tháng 7/2025:</strong> Trường Trung học phổ thông Quảng Trị</li>
-            </ul>
-        </section>
-
-        <!-- 2. Cơ sở vật chất -->
-        <section id="co-so-vat-chat">
-            <h3>2. Cơ sở vật chất</h3>
-            <p>
-                Trường có tổng diện tích <strong>32.731 m²</strong>, khuôn viên nhà trường có tường rào khép kín với <strong>18 phòng học đạt chuẩn</strong>, phòng thí nghiệm Vật Lí, Phòng thí nghiệm Hoá - Sinh; Phòng vi tính, Thư viện trên <strong>10.000 đầu sách</strong>, hệ thống mạng - Internet được phủ rộng khắp khuôn viên trường và phòng học.
-            </p>
-
-            <div class="stats">
-                <div class="stat-box">
-                    <strong>32.731 m²</strong>
-                    <span>Tổng diện tích</span>
-                </div>
-                <div class="stat-box">
-                    <strong>18</strong>
-                    <span>Phòng học đạt chuẩn</span>
-                </div>
-                <div class="stat-box">
-                    <strong>&gt; 10.000</strong>
-                    <span>Đầu sách thư viện</span>
-                </div>
-            </div>
-
-            <div class="photo-grid">
-                <figure class="photo-slot">
-                    <img src="watermarked_img_7490756353830067549.png" alt="Toàn cảnh khuôn viên Trường THPT Quảng Trị">
-                    <figcaption>Toàn cảnh khuôn viên Trường Trung Học Phổ Thông Quảng Trị</figcaption>
-                </figure>
-                <figure class="photo-slot placeholder">
-                    <img src="anh-phong-thi-nghiem.jpg" alt="Phòng thí nghiệm và thư viện">
-                    <figcaption>Chèn ảnh phòng thí nghiệm / thư viện (thay <code>anh-phong-thi-nghiem.jpg</code>)</figcaption>
-                </figure>
-            </div>
-
-            <div class="facility-list">
-                <div class="facility-item">
-                    <h4>Khuôn viên &amp; Lớp học</h4>
-                    <p>Tường rào khép kín, 18 phòng học đạt chuẩn.</p>
-                </div>
-                <div class="facility-item">
-                    <h4>Phòng thí nghiệm</h4>
-                    <p>Phòng thí nghiệm Vật Lí; Phòng thí nghiệm Hoá - Sinh.</p>
-                </div>
-                <div class="facility-item">
-                    <h4>Tin học &amp; Thư viện</h4>
-                    <p>Phòng vi tính; Thư viện trên 10.000 đầu sách.</p>
-                </div>
-                <div class="facility-item">
-                    <h4>Mạng &amp; Internet</h4>
-                    <p>Phủ rộng khắp khuôn viên trường và phòng học.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. Thành tích -->
-        <section id="thanh-tich">
-            <h3>3. Thành tích</h3>
-
-            <figure class="photo-slot placeholder">
-                <img src="anh-thanh-tich.jpg" alt="Ảnh vinh danh học sinh tiêu biểu">
-                <figcaption>Chèn ảnh thành tích / vinh danh (thay <code>anh-thanh-tich.jpg</code>)</figcaption>
-            </figure>
-
-            <h4 class="sub-title">Cá nhân tiêu biểu</h4>
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th class="col-stt">STT</th>
-                            <th>Học sinh</th>
-                            <th>Thành tích</th>
-                            <th class="col-time">Năm / Cuộc thi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td class="col-stt">1</td>
-                            <td class="student-name">Văn Viết Đức</td>
-                            <td>Quán quân chung kết Đường lên đỉnh Olympia</td>
-                            <td>Năm thứ 15</td>
-                        </tr>
-                        <tr>
-                            <td class="col-stt">2</td>
-                            <td class="student-name">Lê Thanh Tân Nhật</td>
-                            <td>Á quân chung kết Đường lên đỉnh Olympia</td>
-                            <td>Năm thứ 18</td>
-                        </tr>
-                        <tr>
-                            <td class="col-stt">3</td>
-                            <td class="student-name">Văn Ngọc Tuấn Kiệt</td>
-                            <td>Quý quân chung kết Đường lên đỉnh Olympia</td>
-                            <td>Năm thứ 20</td>
-                        </tr>
-                        <tr>
-                            <td class="col-stt">4</td>
-                            <td class="student-name">Phạm Huy</td>
-                            <td>Giải ba Quốc tế với đề tài <em>"Cánh tay robot cho người khuyết tật"</em></td>
-                            <td>Intel ISEF 2017 (tại Mỹ)</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <h4 class="sub-title">Bảng thành tích Đường lên đỉnh Olympia</h4>
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Học sinh</th>
-                            <th>Mùa giải</th>
-                            <th>Tuần</th>
-                            <th>Tháng</th>
-                            <th>Quý</th>
-                            <th>Chung Kết Năm</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td class="student-name">Nguyễn Trác Việt</td>
-                            <td>Năm thứ 5</td>
-                            <td>—</td>
-                            <td>—</td>
-                            <td>—</td>
-                            <td>Giải Ba - 120 điểm</td>
-                        </tr>
-                        <tr>
-                            <td class="student-name">Nguyễn Hoàng Lâm</td>
-                            <td>Năm thứ 6</td>
-                            <td>—</td>
-                            <td>—</td>
-                            <td>—</td>
-                            <td>Giải Nhì - 120 điểm</td>
-                        </tr>
-                        <tr>
-                            <td class="student-name">Thân Quang Minh</td>
-                            <td>—</td>
-                            <td>—</td>
-                            <td>Giải Nhì - 210 điểm</td>
-                            <td>Giải Ba - 170 điểm</td>
-                            <td>—</td>
-                        </tr>
-                        <tr>
-                            <td class="student-name">Huỳnh Nhật Minh</td>
-                            <td>Năm thứ 12</td>
-                            <td>—</td>
-                            <td>—</td>
-                            <td>—</td>
-                            <td>Giải Nhì - 205 điểm</td>
-                        </tr>
-                        <tr>
-                            <td class="student-name">Văn Viết Đức</td>
-                            <td>Năm thứ 15</td>
-                            <td>Giải Nhất - 360 điểm</td>
-                            <td>Giải Nhất - 210 điểm</td>
-                            <td>Giải Nhất - 225 điểm</td>
-                            <td>Giải Nhất - 250 điểm</td>
-                        </tr>
-                        <tr>
-                            <td class="student-name">Hoàng Công Sơn</td>
-                            <td>Năm thứ 17</td>
-                            <td>—</td>
-                            <td>—</td>
-                            <td>—</td>
-                            <td>Giải Ba - 175 điểm</td>
-                        </tr>
-                        <tr>
-                            <td class="student-name">Lê Thanh Tân Nhật</td>
-                            <td>Năm thứ 18</td>
-                            <td>Giải Nhất - 300 điểm</td>
-                            <td>Giải Nhất - 250 điểm</td>
-                            <td>Giải Nhất - 275 điểm</td>
-                            <td>Giải Nhì - 120 điểm</td>
-                        </tr>
-                        <tr>
-                            <td class="student-name">Văn Ngọc Tuấn Kiệt</td>
-                            <td>Năm thứ 20</td>
-                            <td>Giải Nhất - 270 điểm</td>
-                            <td>Giải Nhất - 310 điểm</td>
-                            <td>Giải Nhất - 300 điểm</td>
-                            <td>Giải Ba - 85 điểm</td>
-                        </tr>
-                        <tr>
-                            <td class="student-name">Lê Thanh Quý Hải</td>
-                            <td>Năm thứ 21</td>
-                            <td>Giải Nhất - 345 điểm</td>
-                            <td>—</td>
-                            <td>Giải Ba - 50 điểm</td>
-                            <td>—</td>
-                        </tr>
-                        <tr>
-                            <td class="student-name">Trần Vinh Khánh</td>
-                            <td>Năm thứ 22</td>
-                            <td>Giải Nhì - 235 điểm</td>
-                            <td>Giải Nhì - 185 điểm</td>
-                            <td>—</td>
-                            <td>—</td>
-                        </tr>
-                        <tr>
-                            <td class="student-name">Nguyễn Quốc Trung</td>
-                            <td>Năm thứ 23</td>
-                            <td>Giải Nhì - 175 điểm</td>
-                            <td>—</td>
-                            <td>—</td>
-                            <td>—</td>
-                        </tr>
-                        <tr>
-                            <td class="student-name">Trần Lê Diễm Quỳnh</td>
-                            <td>Năm thứ 24</td>
-                            <td>Giải Ba - 120 điểm</td>
-                            <td>—</td>
-                            <td>—</td>
-                            <td>—</td>
-                        </tr>
-                        <tr>
-                            <td class="student-name">Trần Tuấn Kiệt</td>
-                            <td>Năm thứ 25</td>
-                            <td>Giải Nhì - 200 điểm</td>
-                            <td>Giải Ba - 55 điểm</td>
-                            <td>—</td>
-                            <td>—</td>
-                        </tr>
-                        <tr>
-                            <td class="student-name">Lê Quốc Hưng</td>
-                            <td>Năm thứ 26</td>
-                            <td>Giải Nhất - 400 điểm</td>
-                            <td>Giải Nhì - 185 điểm</td>
-                            <td>—</td>
-                            <td>—</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-        <!-- 4. Video tổng kết -->
-        <section id="video-tong-ket">
-            <h3>4. Video tổng kết</h3>
-            <p>
-                Video tổng kết hành trình xây dựng, phát triển và các hoạt động nổi bật của Trường Trung Học Phổ Thông Quảng Trị.
-            </p>
-
-            <div class="video-wrapper">
-                <video controls poster="watermarked_img_7490756353830067549.png">
-                    <source src="video-tong-ket.mp4" type="video/mp4">
-                    Trình duyệt của bạn không hỗ trợ phát video HTML5.
-                </video>
-            </div>
-
-            <div class="video-note">
-                <strong>Hướng dẫn chèn video:</strong> Đặt file <code>video-tong-ket.mp4</code> cùng thư mục với <code>index.html</code>, hoặc đổi sang <code>&lt;iframe&gt;</code> YouTube nếu dùng video trực tuyến.
-            </div>
-        </section>
-
-        <!-- 5. Các hoạt động -->
-        <section id="cac-hoat-dong">
-            <h3>5. Các hoạt động</h3>
-            <p>
-                Các hoạt động giáo dục, văn nghệ, thể thao và phong trào Đoàn sôi nổi của thầy và trò Trường Trung Học Phổ Thông Quảng Trị.
-            </p>
-
-            <div class="photo-grid">
-                <figure class="photo-slot placeholder">
-                    <img src="anh-hoat-dong-1.jpg" alt="Hoạt động ngoại khóa, phong trào Đoàn">
-                    <figcaption>Chèn ảnh hoạt động 1 (thay <code>anh-hoat-dong-1.jpg</code>)</figcaption>
-                </figure>
-
-                <figure class="photo-slot placeholder">
-                    <img src="anh-hoat-dong-2.jpg" alt="Hoạt động văn nghệ, chào mừng ngày lễ">
-                    <figcaption>Chèn ảnh hoạt động 2 (thay <code>anh-hoat-dong-2.jpg</code>)</figcaption>
-                </figure>
-
-                <figure class="photo-slot placeholder">
-                    <img src="anh-hoat-dong-3.jpg" alt="Hoạt động thể dục thể thao, hội khỏe">
-                    <figcaption>Chèn ảnh hoạt động 3 (thay <code>anh-hoat-dong-3.jpg</code>)</figcaption>
-                </figure>
-            </div>
-        </section>
-
-        <!-- 6. Thông tin liên hệ -->
-        <section id="lien-he">
-            <h3>6. Thông tin liên hệ</h3>
-            <div class="contact-grid">
-                <div class="contact-card">
-                    <strong>Địa chỉ</strong>
-                    <span>Khu vực giáp ranh Nại Cửu – Cổ Thành, Quảng Trị</span>
-                </div>
-                <div class="contact-card">
-                    <strong>Email</strong>
-                    <span>lienhe@thptquangtri.edu.vn</span>
-                </div>
-                <div class="contact-card">
-                    <strong>Giờ làm việc</strong>
-                    <span>Thứ 2 – Thứ 7 (07:00 – 17:00)</span>
-                </div>
-            </div>
-        </section>
+      <nav aria-label="Điều hướng nội dung">
+        <a href="#lich-su">Lịch sử trường</a>
+        <a href="#olympia">Gương mặt Olympia</a>
+        <a href="#hoat-dong">Hoạt động tiêu biểu</a>
+        <a href="#thu-vien">Hình ảnh &amp; Video</a>
+      </nav>
     </div>
+  </header>
 
-    <footer>
-        <p>&copy; 2026 Trường Trung Học Phổ Thông Quảng Trị.</p>
-    </footer>
+  <main class="container">
+    <!-- 1. Lịch sử trường -->
+    <section id="lich-su">
+      <h2>Lịch sử hình thành và phát triển</h2>
+      <p>
+        Trường THPT Quảng Trị (tiền thân là Trường Cấp 3 Quảng Trị) được thành lập năm 1989 tại thành phố Đông Hà,
+        sau đó chuyển về thị xã Quảng Trị. Qua hơn 35 năm xây dựng và phát triển, nhà trường đã trở thành một trong
+        những lá cờ đầu của ngành giáo dục tỉnh Quảng Trị, giàu truyền thống hiếu học và đạt nhiều thành tích xuất sắc.
+      </p>
+      <div class="history-grid">
+        <div class="milestone">
+          <strong>Giai đoạn thành lập</strong>
+          <p>Thành lập năm 1989 trong điều kiện khó khăn, tập thể sư phạm cùng các thế hệ học sinh từng bước xây dựng nền móng nề nếp dạy và học.</p>
+        </div>
+        <div class="milestone">
+          <strong>Giai đoạn phát triển</strong>
+          <p>Đạt chuẩn Quốc gia, khẳng định chất lượng giáo dục toàn diện và mũi nhọn với nhiều giải học sinh giỏi quốc gia, quốc tế.</p>
+        </div>
+        <div class="milestone">
+          <strong>Giai đoạn chuyển đổi số</strong>
+          <p>Đổi mới sáng tạo, hiện đại hóa cơ sở vật chất, phòng lab, thư viện thông minh và đẩy mạnh chuyển đổi số trong quản lý, giảng dạy.</p>
+        </div>
+      </div>
+    </section>
 
+    <!-- 2. Gương mặt Olympia tiêu biểu -->
+    <section id="olympia">
+      <h2>Tự hào gương mặt "Đường lên đỉnh Olympia"</h2>
+      <p>Trường THPT Quảng Trị nổi tiếng toàn quốc là ngôi trường giàu truyền thống tại sân chơi Đường lên đỉnh Olympia với nhiều nhà leo núi xuất sắc:</p>
+      <div class="history-grid">
+        <div class="milestone milestone--blue">
+          <strong>Văn Viết Đức</strong>
+          <p>Quán quân Đường lên đỉnh Olympia năm thứ 15 (2015) – Đưa cầu truyền hình chung kết năm đầu tiên về với tỉnh Quảng Trị.</p>
+        </div>
+        <div class="milestone milestone--blue">
+          <strong>Lê Thanh Tân Nhật</strong>
+          <p>Á quân Đường lên đỉnh Olympia năm thứ 18 (2018) – Tiếp tục khẳng định bản lĩnh và trí tuệ của học sinh Quảng Trị.</p>
+        </div>
+        <div class="milestone milestone--blue">
+          <strong>Văn Ngọc Tuấn Kiệt</strong>
+          <p>Thí sinh vào Chung kết năm Đường lên đỉnh Olympia năm thứ 20 (2020) – Ghi dấu mốc lần thứ 3 mang cầu truyền hình về trường.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Hoạt động tiêu biểu -->
+    <section id="hoat-dong">
+      <h2>Các hoạt động tiêu biểu</h2>
+      <ul class="activities-list">
+        <li class="activity-card">
+          <h3>Học thuật &amp; Nghiên cứu KHKT</h3>
+          <p>Đội tuyển học sinh giỏi các cấp, ngày hội STEM, câu lạc bộ Tin học và cuộc thi Khoa học kỹ thuật.</p>
+        </li>
+        <li class="activity-card">
+          <h3>Văn nghệ &amp; Thể thao</h3>
+          <p>Hội khỏe Phù Đổng, giải bóng chuyền – cầu lông học sinh, các chương trình chào mừng ngày lễ lớn.</p>
+        </li>
+        <li class="activity-card">
+          <h3>Tình nguyện &amp; Đền ơn đáp nghĩa</h3>
+          <p>Hành trình về nguồn, chăm sóc di tích lịch sử địa phương, quyên góp hỗ trợ học sinh khó khăn.</p>
+        </li>
+        <li class="activity-card">
+          <h3>Hướng nghiệp &amp; Trải nghiệm</h3>
+          <p>Ngày hội tư vấn tuyển sinh đại học, tọa đàm kỹ năng sống và tham quan thực tế nghề nghiệp.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 4. Khu vực chèn ảnh và video (Khoảng trắng để tự thêm) -->
+    <section id="thu-vien">
+      <h2>Thư viện Hình ảnh &amp; Video nhà trường</h2>
+      <p>Các khung bên dưới đã được bố trí sẵn để bạn dễ dàng chèn ảnh và video thực tế của Trường THPT Quảng Trị.</p>
+
+      <div class="media-grid">
+        <!-- Khung chèn Ảnh 1 -->
+        <div class="media-slot">
+          <!-- Bỏ dấu chú thích và điền tên file ảnh vào thuộc tính src -->
+          <!-- <img src="anh-truong-1.jpg" alt="Toàn cảnh Trường THPT Quảng Trị" /> -->
+          <span class="slot-label">[Khoảng trắng chèn Ảnh 1]</span>
+          <span>Gợi ý: Ảnh toàn cảnh sân trường / cổng trường</span>
+        </div>
+
+        <!-- Khung chèn Ảnh 2 -->
+        <div class="media-slot">
+          <!-- <img src="anh-hoat-dong.jpg" alt="Hoạt động ngoại khóa của học sinh" /> -->
+          <span class="slot-label">[Khoảng trắng chèn Ảnh 2]</span>
+          <span>Gợi ý: Ảnh hoạt động ngoại khóa / văn nghệ</span>
+        </div>
+
+        <!-- Khung chèn Video -->
+        <div class="media-slot">
+          <!-- Bỏ dấu chú thích và điền tên file video (.mp4) vào thuộc tính src -->
+          <!--
+          <video controls width="100%">
+            <source src="video-gioi-thieu-truong.mp4" type="video/mp4" />
+            Trình duyệt của bạn không hỗ trợ phát video.
+          </video>
+          -->
+          <span class="slot-label">[Khoảng trắng chèn Video giới thiệu]</span>
+          <span>Gợi ý: Video MP4 giới thiệu về trường</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Trang giới thiệu Trường THPT Quảng Trị • Sản phẩm thực hành Tin học 12 (Kết nối tri thức với cuộc sống)</p>
+      <p class="authors">Người thực hiện: <span>Nguyễn Khánh Thùy Linh &amp; Hồ Nguyễn Phương Linh</span></p>
+    </div>
+  </footer>
 </body>
 </html>
+
+
